@@ -1,0 +1,15 @@
+{
+  "name": "Muscle Code — For Elite Supplements",
+  "short_name": "Muscle Code",
+  "description": "مكملات أصلية 100% في مصر — كرياتين، بروتين، ماس جينر وأدوات جيم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "icons": [
+    { "src": "assets/img/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

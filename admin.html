@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة تحكم مسكل كود</title>
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="adm">
+
+<header class="adm__top">
+  <div class="adm__brand">
+    <img src="assets/img/logo-192.png" alt="" width="34" height="34">
+    <div>
+      <b>مسكل كود</b>
+      <span>لوحة التحكم</span>
+    </div>
+  </div>
+  <div class="adm__acts">
+    <span class="adm__state" id="stateTag">جاهز</span>
+    <a class="btn btn--ghost btn--sm" href="index.html" target="_blank" rel="noopener">معاينة المتجر</a>
+  </div>
+</header>
+
+<nav class="adm__tabs" id="tabs">
+  <button class="adm__tab is-on" data-tab="store">المتجر</button>
+  <button class="adm__tab" data-tab="discounts">الخصومات</button>
+  <button class="adm__tab" data-tab="products">المنتجات</button>
+  <button class="adm__tab" data-tab="copy">النصوص</button>
+  <button class="adm__tab" data-tab="publish">النشر</button>
+</nav>
+
+<main class="adm__main">
+
+<!-- store -->
+<section class="adm__panel is-on" data-panel="store">
+  <div class="adm__card">
+    <h2>بيانات المتجر</h2>
+    <div class="adm__grid">
+      <label>رقم واتساب (دولي، بدون +)<input data-c="whatsapp" dir="ltr" placeholder="201080841747"></label>
+      <label>الرقم كما يظهر للعميل<input data-c="whatsappDisplay" dir="ltr" placeholder="01080841747"></label>
+      <label>نسخة الموقع<input data-c="version" dir="ltr" placeholder="1.0.0"></label>
+      <label>تاريخ البناء<input data-c="build" dir="ltr" placeholder="2026-11-29"></label>
+      <label>العملة بالعربي<input data-c="currency.ar" placeholder="ج.م"></label>
+      <label>العملة بالإنجليزي<input data-c="currency.en" dir="ltr" placeholder="EGP"></label>
+    </div>
+    <p class="adm__hint">لو غيّرت رقم الواتساب، الرابط اللي بيبعت منه الطلب بيتحدّث تلقائي.</p>
+  </div>
+
+  <div class="adm__card">
+    <h2>الأقسام (التصنيفات)</h2>
+    <p class="adm__hint">11 قسم زي ما طلبت. الأقسام الفاضية بتظهر للعميل "المزيد قريباً".</p>
+    <div id="catList" class="adm__cats"></div>
+  </div>
+</section>
+
+<!-- discounts -->
+<section class="adm__panel" data-panel="discounts">
+  <div class="adm__card">
+    <h2>خصم عام على كل المنتجات</h2>
+    <label class="adm__switch"><input type="checkbox" id="saleOn"> تشغيل الخصم العام</label>
+    <label>نسبة الخصم %<input type="number" id="salePct" min="0" max="90" step="1" dir="ltr"></label>
+    <p class="adm__hint">الخصم العام بيتحسب فوق السعر الحالي، والسعر القديم بيظهر مشطوب. لو مقفول، الأسعار القديمة اللي في كل منتج هي اللي بتشتغل.</p>
+  </div>
+  <div class="adm__card">
+    <h2>أسعار المنتجات</h2>
+    <div id="priceRows" class="adm__rows"></div>
+  </div>
+</section>
+
+<!-- products -->
+<section class="adm__panel" data-panel="products">
+  <div class="adm__card">
+    <div class="adm__rowhead">
+      <h2>المنتجات</h2>
+      <div class="adm__rowacts">
+        <select id="prodSel" class="adm__sel"></select>
+        <button class="btn btn--ghost btn--sm" id="prodNew" type="button">منتج جديد</button>
+        <button class="btn btn--ghost btn--sm" id="prodDel" type="button">حذف</button>
+      </div>
+    </div>
+    <div class="adm__grid">
+      <label>الاسم بالعربي<input data-p="name.ar"></label>
+      <label>الاسم بالإنجليزي<input data-p="name.en" dir="ltr"></label>
+      <label>القسم<select data-p="cat" id="pCat"></select></label>
+      <label>الرابط (slug)<input data-p="slug" dir="ltr"></label>
+      <label>السعر<input data-p="price" type="number" dir="ltr" min="0"></label>
+      <label>السعر القديم (0 لو مفيش)<input data-p="old" type="number" dir="ltr" min="0"></label>
+      <label>شارة بالعربي (اختياري)<input data-p="badge.ar"></label>
+      <label>شارة بالإنجليزي<input data-p="badge.en" dir="ltr"></label>
+      <label>ملف الصورة (بدون امتداد)<input data-p="img" dir="ltr" placeholder="p-creatine"></label>
+      <label class="adm__switch"><input type="checkbox" data-p="active"> ظاهر في المتجر</label>
+    </div>
+    <label class="adm__wide">وصف قصير بالعربي<textarea data-p="short.ar" rows="2"></textarea></label>
+    <label class="adm__wide">وصف قصير بالإنجليزي<textarea data-p="short.en" rows="2" dir="ltr"></textarea></label>
+    <label class="adm__wide">الوصف الكامل بالعربي<textarea data-p="desc.ar" rows="4"></textarea></label>
+    <label class="adm__wide">الوصف الكامل بالإنجليزي<textarea data-p="desc.en" rows="4" dir="ltr"></textarea></label>
+    <div class="adm__up">
+      <label>صورة المنتج (JPG / PNG / WEBP)<input type="file" id="imgFile" accept="image/*"></label>
+      <img id="imgPrev" alt="" width="96" height="96" hidden>
+      <p class="adm__hint" id="imgNote">اختار صورة، بتتصغّر وتتضغط تلقائي، وبتترفع مع زرار "انشر" في تبويب النشر.</p>
+    </div>
+    <p class="adm__hint">الصورة لازم تكون مرفوعة في <code>assets/img/</code> بنفس الاسم + <code>.jpg</code> و <code>.webp</code> (والنسخة الصغيرة <code>-350</code>).</p>
+  </div>
+</section>
+
+<!-- copy -->
+<section class="adm__panel" data-panel="copy">
+  <div class="adm__card">
+    <h2>الهيرو</h2>
+    <div class="adm__grid">
+      <label>السطر الأول (ع)<input data-c="copy.hero.l1.ar"></label>
+      <label>السطر الأول (EN)<input data-c="copy.hero.l1.en" dir="ltr"></label>
+      <label>السطر الملوّن (ع)<input data-c="copy.hero.accent.ar"></label>
+      <label>السطر الملوّن (EN)<input data-c="copy.hero.accent.en" dir="ltr"></label>
+      <label>السطر الأخير (ع)<input data-c="copy.hero.l3.ar"></label>
+      <label>السطر الأخير (EN)<input data-c="copy.hero.l3.en" dir="ltr"></label>
+    </div>
+    <label class="adm__wide">الوصف تحت العنوان (ع)<textarea data-c="copy.hero.lead.ar" rows="2"></textarea></label>
+    <label class="adm__wide">الوصف تحت العنوان (EN)<textarea data-c="copy.hero.lead.en" rows="2" dir="ltr"></textarea></label>
+  </div>
+
+  <div class="adm__card">
+    <h2>الشريط المتحرك</h2>
+    <div id="tickerRows" class="adm__rows"></div>
+    <button class="btn btn--ghost btn--sm" id="tickerAdd" type="button">أضف عنصر</button>
+  </div>
+
+  <div class="adm__card">
+    <h2>الأسئلة الشائعة</h2>
+    <div id="faqRows" class="adm__rows"></div>
+    <button class="btn btn--ghost btn--sm" id="faqAdd" type="button">أضف سؤال</button>
+  </div>
+
+  <div class="adm__card">
+    <h2>قسم التواصل والفوتر</h2>
+    <div class="adm__grid">
+      <label>عنوان التواصل (ع)<input data-c="copy.contact.title.ar"></label>
+      <label>عنوان التواصل (EN)<input data-c="copy.contact.title.en" dir="ltr"></label>
+    </div>
+    <label class="adm__wide">نص التواصل (ع)<textarea data-c="copy.contact.text.ar" rows="2"></textarea></label>
+    <label class="adm__wide">نص التواصل (EN)<textarea data-c="copy.contact.text.en" rows="2" dir="ltr"></textarea></label>
+    <label class="adm__wide">نبذة الفوتر (ع)<textarea data-c="copy.footer.about.ar" rows="2"></textarea></label>
+    <label class="adm__wide">نبذة الفوتر (EN)<textarea data-c="copy.footer.about.en" rows="2" dir="ltr"></textarea></label>
+  </div>
+</section>
+
+<!-- publish -->
+<section class="adm__panel" data-panel="publish">
+  <div class="adm__card">
+    <h2>حفظ ونشر</h2>
+    <p class="adm__hint">التعديلات بتتحفظ في المتصفح أول ما تكتب. عشان تظهر للعملاء، لازم تتكتب في ملف <code>assets/js/data.js</code> في الريبو — والموقع بيعمل نشر تلقائي بعدها.</p>
+    <div class="adm__rowacts">
+      <button class="btn btn--wine btn--sm" id="btnDownload" type="button">تحميل data.js</button>
+      <button class="btn btn--ghost btn--sm" id="btnReset" type="button">رجوع لآخر نسخة منشورة</button>
+    </div>
+  </div>
+
+  <div class="adm__card">
+    <h2>نشر مباشر على GitHub</h2>
+    <div class="adm__grid">
+      <label>الريبو (owner/repo)<input id="ghRepo" dir="ltr" placeholder="ahmednaguib1802-del/Muscle-Code-"></label>
+      <label>الفرع<input id="ghBranch" dir="ltr" placeholder="main"></label>
+      <label>مسار الملف<input id="ghPath" dir="ltr" placeholder="assets/js/data.js"></label>
+      <label>GitHub token (fine-grained, Contents: write)<input id="ghToken" type="password" dir="ltr" autocomplete="off"></label>
+    </div>
+    <div class="adm__rowacts">
+      <button class="btn btn--wine btn--sm" id="btnPublish" type="button">انشر على الموقع</button>
+      <button class="btn btn--ghost btn--sm" id="btnForget" type="button">امسح الـ token من المتصفح</button>
+    </div>
+    <p class="adm__hint">الـ token بيتخزن في متصفحك انت بس، ومحدش بيشوفه غير GitHub. اعمل واحد من Settings → Developer settings → Personal access tokens → Fine-grained، وحدده على الريبو ده بس بصلاحية Contents: Read and write.</p>
+    <p class="adm__hint" id="pubLog"></p>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

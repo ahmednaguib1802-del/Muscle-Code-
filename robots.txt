@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /assets/img/logo-src.png
+
+Sitemap: https://muscle-code.vercel.app/sitemap.xml
